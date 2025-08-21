@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Packaging Generator" default="_LoanIQPackagingBuild">
+    <property file="build.properties" />
+    <property name="SDK_POST_PROJECT_NAME" value="xq-validations" />
+
+	<property name="manifest.classpath" value="lib" />
+	
+	<taskdef resource="org/aspectj/tools/ant/taskdefs/aspectjTaskdefs.properties">
+        <classpath></classpath>
+    </taskdef>
+    <target name="_LoanIQPackagingBuild" depends="BEX_SDK_POST" />
+    <!-- BEX_SDK_POST -->
+    <target name="BEX_SDK_POST" description="Creating BEX_SDK_POST.jar out of the LoanIQSDK project">
+        <echo>Creating ${SDK_POST_PROJECT_NAME}.jar...</echo>
+    	<!-- output folder -->
+        <jar destfile="C:/tmp/${SDK_POST_PROJECT_NAME}.jar">
+            <!-- Contents of MANIFEST.MF File -->
+            <manifest id="META-INF/MANIFEST.MF">
+                <section name="${SDK_POST_PROJECT_NAME}.jar">
+                    <attribute name="Built-By" value="${user.name}" />
+                    <attribute name="Build-Version" value="${build.version}" />
+                    <attribute name="Build-Number" value="${build.number}" />
+                    <attribute name="LOANIQ_BuildTag" value="${env.LOANIQ_BuildTag}" />
+                    <attribute name="Release_Number" value="${env.Release_Number}" />
+                    <attribute name="Built-On" value="${TODAY} at ${time.format}" />
+                    <attribute name="Build-Machine" value="${env.COMPUTERNAME}" />
+                    <attribute name="Class-Path" value="${manifest.classpath}" />
+
+                	<!--
+                	<attribute name="Main-Class" value="liq.core.evm.udf.SimpleTest"/>
+                	-->
+                </section>
+            </manifest>
+            <!-- Creating Jar file from the .class files of Project -->
+            <zipfileset dir="./bin" includes="**/*.class" />
+        	<!--
+            <zipfileset dir="./" includes="images/*.gif" />
+            <zipfileset dir="./" includes="resource/*.*" />
+			-->        	
+        </jar>
+    </target>
+</project>
